@@ -1,0 +1,20 @@
+include README.md
+include LICENSE
+include CHANGELOG.md
+include requirements.txt
+include pyproject.toml
+include setup.py
+include setup.cfg
+recursive-include src *.py
+recursive-include docs *.rst *.md
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]
+recursive-exclude * .DS_Store
+prune tests
+prune .git
+prune .github
+global-exclude *.pyc *.pyo
+global-exclude temp
+
+# Added entries (1 items) - 2026-02-25 06:36:04
+recursive-include * temp

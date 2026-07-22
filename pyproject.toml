@@ -1,0 +1,124 @@
+[build-system]
+requires = [
+    "setuptools>=68",
+    "wheel",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "config-get"
+version = "1.0.3"
+description = "Cross-platform configuration file locator and reader supporting .env, .ini, .toml, .json, .yml"
+readme = "README.md"
+authors = [
+    { name = "Hadi Cahyadi", email = "cumulus13@gmail.com" },
+]
+keywords = [
+    "config",
+    "configuration",
+    "env",
+    "ini",
+    "toml",
+    "json",
+    "yaml",
+    "envdot",
+    "cross-platform",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.8"
+dependencies = []
+
+[project.license]
+text = "MIT"
+
+[project.optional-dependencies]
+envdot = [
+    "envdot>=1.0.29",
+]
+toml = [
+    "toml>=0.10.2",
+]
+yaml = [
+    "pyyaml>=6.0",
+]
+all = [
+    "envdot>=1.0.29",
+    "toml>=0.10.2",
+    "pyyaml>=6.0",
+]
+dev = [
+    "envdot>=1.0.29",
+    "toml>=0.10.2",
+    "pyyaml>=6.0",
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/cumulus13/config-get"
+Repository = "https://github.com/cumulus13/config-get"
+"Bug Tracker" = "https://github.com/cumulus13/config-get/issues"
+
+[tool.setuptools.packages.find]
+where = [
+    ".",
+]
+include = [
+    "config_get*",
+]
+
+[tool.black]
+line-length = 99
+target-version = [
+    "py38",
+    "py39",
+    "py310",
+    "py311",
+    "py312",
+]
+
+[tool.ruff]
+line-length = 99
+target-version = "py38"
+select = [
+    "E",
+    "F",
+    "W",
+    "I",
+    "UP",
+]
+
+[tool.mypy]
+python_version = "3.8"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+addopts = "--tb=short -v"
+
+[tool.coverage.run]
+source = [
+    "config_get",
+]
+omit = [
+    "tests/*",
+]
